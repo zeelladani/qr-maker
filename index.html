@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Code Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>QR Code Generator</h1>
+            <button id="themeToggle" aria-label="Toggle theme">
+                <i class="fas fa-sun"></i>
+            </button>
+        </header>
+
+        <div class="card">
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="generate">Generate</button>
+                <button class="tab-btn" data-tab="scan">Scan</button>
+            </div>
+
+            <div class="tab-content" id="generateTab">
+                <div class="input-container">
+                    <input type="text" id="linkInput" placeholder="Enter your link here">
+                    <button id="pasteButton" aria-label="Paste"><i class="fas fa-paste"></i></button>
+                </div>
+                
+                <button id="generateButton" class="action-button primary">
+                    <i class="fas fa-qrcode"></i> Generate QR Code
+                </button>
+
+                <div id="qrCodeContainer" class="result-container" style="display: none;">
+                    <div id="qrCode" class="qr-code-display"></div>
+                    <div class="action-buttons">
+                        <button onclick="downloadImage()" class="action-button secondary">
+                            <i class="fas fa-download"></i> PNG
+                        </button>
+                        <button onclick="downloadPDF()" class="action-button secondary">
+                            <i class="fas fa-file-pdf"></i> PDF
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="scanTab" style="display: none;">
+                <div id="dropArea" class="drop-area">
+                    <input type="file" id="uploadQR" accept="image/png,image/jpeg,image/jpg,image/webp" style="display: none;">
+                    <button id="uploadButton" class="action-button primary">
+                        <i class="fas fa-upload"></i> Upload QR Code
+                    </button>
+                </div>
+
+                <div id="uploadedQRContainer" class="result-container" style="display: none;">
+                    <div class="scanned-result">
+                        <h3>Scanned Result</h3>
+                        <input type="text" id="scannedLink" readonly>
+                    </div>
+                    <div class="action-buttons">
+                        <button onclick="copyScannedLink()" class="action-button secondary">
+                            <i class="fas fa-copy"></i> Copy
+                        </button>
+                        <button onclick="visitScannedLink()" class="action-button primary">
+                            <i class="fas fa-external-link-alt"></i> Visit Site
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.4.4/build/qrcode.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jsqr/dist/jsQR.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
